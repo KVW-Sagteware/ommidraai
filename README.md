@@ -18,9 +18,23 @@ chmod +x ./scripts/setup-docker.sh
 
 4. Configure map data downloads in osrm/maps.txt (Url's will automatically be downloaded once the application starts)
 
-5. Start the program
+5. Set up environment variables
 ```bash
-docker compose up -d --build
+cp backend/.env.example backend/.env
+```
+
+6. Edit backend/.env - Recommended, but technically optional
+
+7. Set up database through alembic
+Linux
+```bash
+docker compose -f docker-compose.yml -f docker-compose.linux.dev.yml up -d --build
+docker compose exec backend alembic upgrade head
+docker compose down
+```
+8. Start the program
+```bash
+docker compose up -d
 ```
 ---
 
