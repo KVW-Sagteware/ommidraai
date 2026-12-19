@@ -26,7 +26,6 @@ cp backend/.env.example backend/.env
 6. Edit backend/.env - Recommended, but technically optional
 
 7. Set up database through alembic
-Linux
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.linux.dev.yml up -d --build
 docker compose exec backend alembic upgrade head
