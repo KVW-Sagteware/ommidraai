@@ -29,9 +29,15 @@ docker compose exec backend alembic upgrade head
 docker compose down
 ```
 
-7. Start the program
+7. Set up database through alembic
 ```bash
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.linux.dev.yml up -d --build
+docker compose exec backend alembic upgrade head
+docker compose down
+```
+8. Start the program
+```bash
+docker compose up -d
 ```
 ---
 
