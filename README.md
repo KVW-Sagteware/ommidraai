@@ -1,37 +1,48 @@
 # Ommidraai
 ---
 
-## Linux (Debian based)
+## Linux (Debian)
 
 ### Setup
-1. Download the project
+
+#### Requirements
+
+* git
+* docker
+
+#### 1. Install Dependencies
+##### Install apt packages
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install git curl
+```
+##### Install Docker
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctlenable --now docker
+sudo usermod -aG docker "$USER"
+```
+Log out then log back in.
+
+#### 2. Download the project
 ```bash
 git clone https://github.com/BroerSakki/ommidraai.git
 cd ommidraai
 ```
-2. Set up docker and git
-```bash
-chmod +x ./scripts/setup-docker.sh
-./scripts/setup-docker.sh
-```
-3. Log out, then back in, or reboot
-
-4. Configure map data downloads in osrm/maps.txt (Url's will automatically be downloaded once the application starts)
-
-5. Set up environment variables
+#### 3. Configure OSRM
+To add a region, add its [OpenStreetMaps](https://download.geofabrik.de/) URL to the osrm/maps.txt file.
+#### 4. Set up environment variables
 ```bash
 cp backend/.env.example backend/.env
 ```
-
-6. Edit backend/.env - Recommended, but technically optional
-
-7. Set up database through alembic
+Edit backend/.env - Recommended, but technically optional
+#### 5. Set up database through alembic
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.linux.dev.yml up -d --build
 docker compose exec backend alembic upgrade head
 docker compose down
 ```
-8. Start the program
+#### 6. Start the program
 ```bash
 docker compose up -d
 ```
